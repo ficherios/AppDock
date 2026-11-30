@@ -1,0 +1,25 @@
+{
+  "id": "гта",
+  "name": "аааа",
+  "description": "ааааааааааааа",
+  "category": "Социальные сети",
+  "version": "1.0а",
+  "size": "—",
+  "ios": "15.0",
+  "icon": {
+    "from": "#38bdf8",
+    "to": "#2dd4bf",
+    "glyph": "A"
+  },
+  "install": {
+    "type": "ota",
+    "manifest": "https://github.com/ficherios/AppDock/releases/download/v1.0/manifest.plist",
+    "warning": "Установка доступна только для сборок с подходящей подписью и профилем распространения."
+  },
+  "steps": [
+    {
+      "title": "Открой",
+      "text": ""
+    }
+  ]
+}
