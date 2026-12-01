@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Download, Plus, Trash2, Copy, Eye, ShieldCheck } from 'lucide-react';
 import { CATEGORIES, type AppItem, type Step, type Video } from './types';
+import { BundleAdmin } from './Sets';
 
 const slug = (s: string) => s.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'new-app';
 const emptyStep = (): Step => ({ title: '', text: '' });
@@ -66,5 +67,6 @@ export function Admin() {
       {notice && <p className="msg" role="status">{notice}</p>}
     </form>
     <aside className="admin-preview"><div className="admin-panel sticky-preview"><div className="panel-title"><h2>Предпросмотр</h2><Eye size={18}/></div><div className="preview-app"><div className="preview-icon">{iconUrl ? <img src={iconUrl} alt=""/> : glyph || 'A'}</div><div><h3>{name || 'Название приложения'}</h3><span className="tag">{category}</span></div></div><p>{description || 'Описание приложения появится здесь.'}</p><div className="preview-meta"><span>Версия <b>{version || '—'}</b></span><span>Размер <b>{size || '—'}</b></span><span>iOS <b>{ios || '—'}+</b></span></div><div className="preview-install">Установить <span>↗</span></div><small>Кнопка установки появится на публичной странице приложения после публикации JSON.</small></div></aside></div>
+    <BundleAdmin />
   </section>;
 }
