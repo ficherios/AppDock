@@ -151,7 +151,6 @@ export function SetPage() {
               ) : (
                 <p className="field-hint">Ссылка для установки пока не добавлена.</p>
               )}
-              <a className="back" href={`#/app/${app.id}`}>Подробнее о приложении →</a>
             </article>
           );
         })}
