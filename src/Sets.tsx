@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Copy, Download, Package, Image as ImageIcon, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Copy, Download, Package, MessageCircle, ShieldCheck } from 'lucide-react';
 import { APPS, media } from './data';
 
 export function BundleAdmin() {
@@ -92,36 +92,11 @@ export function BundleAdmin() {
   );
 }
 
-function ScreenshotPlaceholder({ label }: { label: string }) {
-  return (
-    <div className="set-screenshot-placeholder">
-      <ImageIcon size={30} />
-      <strong>{label}</strong>
-      <span>Здесь будет скриншот</span>
-    </div>
-  );
-}
-
 export function SetPage() {
   const [params] = useSearchParams();
   const name = params.get('name') || 'Набор приложений';
   const contact = params.get('contact') || '';
   const appleId = params.get('appleId') || '';
-  const instructions = `1. Откройте настройки iPhone и перейдите в раздел Apple ID.
-
-2. Откройте «Контент и покупки».
-
-3. Выйдите из текущего аккаунта App Store. Не выходите из iCloud.
-
-4. Вернитесь в App Store.
-
-5. Введите Apple ID, указанный в вашем наборе.
-
-6. Подтвердите вход, следуя инструкциям на экране.
-
-7. После входа найдите нужные приложения и установите их.
-
-8. После завершения установки следуйте рекомендациям владельца набора.`;
   const apps = useMemo(() => {
     const ids = (params.get('apps') || '').split(',').filter(Boolean);
     return ids.map(id => APPS.find(app => app.id === id)).filter(Boolean);
@@ -149,35 +124,55 @@ export function SetPage() {
         <div className="set-section-heading">
           <span className="set-step-number">01</span>
           <div>
-            <h2>Подготовьте App Store</h2>
-            <p>Перед началом установки выполните необходимые действия.</p>
+            <h2>Подготовка App Store</h2>
+            <p>Перед установкой приложений проверьте настройки магазина.</p>
           </div>
-        </div>
-        <div className="set-placeholder-grid">
-          <ScreenshotPlaceholder label="Шаг 1" />
-          <ScreenshotPlaceholder label="Шаг 2" />
         </div>
 
-        <div className="set-section-heading">
-          <span className="set-step-number">02</span>
-          <div>
-            <h2>Следуйте инструкции</h2>
-            <p>Выполните действия по порядку, ориентируясь на изображения.</p>
-          </div>
-        </div>
-        <div className="set-instruction-card">
-          <ScreenshotPlaceholder label="Шаг 3" />
-          <div>
-            <h3>Выполните следующий шаг</h3>
-            <p>Здесь будет подробное описание действия и дополнительная информация.</p>
-          </div>
-        </div>
-        <div className="set-instruction-card">
-          <ScreenshotPlaceholder label="Шаг 4" />
-          <div>
-            <h3>Завершите подготовку</h3>
-            <p>Здесь появится пояснение к последнему шагу перед установкой приложений.</p>
-          </div>
+        <div className="set-guide-list">
+          {[
+            {
+              title: 'Откройте App Store',
+              text: 'Найдите приложение App Store на главном экране iPhone и откройте его.'
+            },
+            {
+              title: 'Проверьте аккаунт',
+              text: 'Нажмите на значок профиля в правом верхнем углу App Store.'
+            },
+            {
+              title: 'Проверьте данные Apple Account',
+              text: 'Убедитесь, что используете аккаунт, предназначенный для загрузки приложений. Не передавайте никому пароль и коды подтверждения.'
+            },
+            {
+              title: 'Откройте поиск',
+              text: 'Перейдите во вкладку поиска в App Store.'
+            },
+            {
+              title: 'Найдите приложение',
+              text: 'Введите название нужного приложения из списка ниже.'
+            },
+            {
+              title: 'Откройте страницу приложения',
+              text: 'Проверьте название и значок, чтобы выбрать правильное приложение.'
+            },
+            {
+              title: 'Нажмите «Загрузить»',
+              text: 'Подтвердите загрузку штатным способом на своём устройстве.'
+            },
+            {
+              title: 'Повторите для остальных',
+              text: 'Вернитесь к списку ниже и установите остальные приложения из набора.'
+            }
+          ].map((step, index) => (
+            <article className="set-guide-card" key={step.title}>
+              <span className="set-guide-index">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+              <span className="set-guide-check">✓</span>
+            </article>
+          ))}
         </div>
       </div>
 
@@ -193,7 +188,6 @@ export function SetPage() {
           <h2>Данные для App Store</h2>
           <p>Здесь будут размещены необходимые данные и пояснения.</p>
           {appleId ? <p><strong>Apple ID:</strong> {appleId}</p> : <span className="set-placeholder-label">Apple ID не указан</span>}
-          {instructions && <p>{instructions}</p>}
         </article>
       </div>
 

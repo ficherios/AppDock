@@ -108,3 +108,358 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 .set-page .card .back {
   margin-top: 8px;
 }
+
+/* Страница готового набора — обновлённый дизайн */
+.set-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 0 80px;
+}
+
+.set-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 52px 42px;
+  margin-bottom: 42px;
+  border: 1px solid rgba(120, 170, 255, .2);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(65, 130, 255, .28), transparent 42%),
+    linear-gradient(135deg, #172b49, #101827 75%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .2);
+}
+
+.set-hero .tag {
+  letter-spacing: .13em;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.set-hero h1 {
+  margin: 22px 0 14px;
+  font-size: clamp(36px, 7vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.set-hero .lead {
+  max-width: 620px;
+  color: #b7c7dc;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.set-hero-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px 17px;
+  border: 1px solid rgba(160, 195, 255, .2);
+  border-radius: 14px;
+  color: #dceaff;
+  background: rgba(5, 15, 30, .45);
+  font-weight: 750;
+}
+
+.set-instructions,
+.set-apps-section {
+  margin-top: 48px;
+}
+
+.set-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 42px 0 22px;
+}
+
+.set-section-heading h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 4vw, 29px);
+  letter-spacing: -.025em;
+}
+
+.set-section-heading p {
+  margin: 0;
+  color: var(--mut);
+  line-height: 1.6;
+}
+
+.set-step-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  color: #071626;
+  background: linear-gradient(135deg, var(--a), var(--b));
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 8px 24px rgba(60, 140, 255, .2);
+}
+
+.set-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.set-screenshot-placeholder {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid rgba(130, 165, 210, .2);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #17263b, #101a2b);
+  color: #91a8c6;
+  text-align: center;
+}
+
+.set-screenshot-placeholder strong {
+  color: #e8f1ff;
+  font-size: 17px;
+}
+
+.set-screenshot-placeholder span {
+  font-size: 13px;
+}
+
+.set-instruction-card {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+  margin: 18px 0;
+  padding: 20px;
+  border: 1px solid rgba(130, 165, 210, .18);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #142238, #101a2b);
+}
+
+.set-instruction-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.set-instruction-card p,
+.set-info-card p {
+  color: #aebed2;
+  line-height: 1.75;
+}
+
+.set-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 42px;
+}
+
+.set-info-card {
+  padding: 28px;
+  border: 1px solid rgba(130, 165, 210, .2);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #17263b, #101a2b);
+}
+
+.set-info-card > svg {
+  color: var(--a);
+  width: 27px;
+  height: 27px;
+}
+
+.set-info-card h2 {
+  margin: 17px 0 9px;
+  font-size: 21px;
+}
+
+.set-info-card .btn {
+  margin-top: 12px;
+}
+
+.set-placeholder-label {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 13px;
+  border: 1px solid rgba(130, 165, 210, .25);
+  border-radius: 12px;
+  color: #aebed2;
+  font-size: 13px;
+}
+
+.set-info-card strong {
+  color: #edf5ff;
+}
+
+.set-info-card p:last-child {
+  overflow-wrap: anywhere;
+}
+
+.set-apps-section .grid {
+  margin-top: 22px;
+  gap: 18px;
+}
+
+.set-page .card {
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(130, 165, 210, .18);
+  background: linear-gradient(145deg, #17263b, #101a2b);
+}
+
+.set-page .card .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: 48px;
+  border-radius: 14px;
+}
+
+.set-page .preview-icon {
+  overflow: hidden;
+  border-radius: 17px;
+}
+
+.set-page .preview-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .set-page {
+    padding: 18px 0 50px;
+  }
+
+  .set-hero {
+    padding: 32px 23px;
+    border-radius: 23px;
+    margin-bottom: 30px;
+  }
+
+  .set-hero h1 {
+    font-size: 38px;
+  }
+
+  .set-hero .lead {
+    font-size: 15px;
+  }
+
+  .set-placeholder-grid,
+  .set-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .set-section-heading {
+    gap: 13px;
+    margin: 34px 0 18px;
+  }
+
+  .set-step-number {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+
+  .set-instruction-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px;
+    border-radius: 19px;
+  }
+
+  .set-screenshot-placeholder {
+    min-height: 180px;
+  }
+
+  .set-info-card {
+    padding: 22px;
+  }
+}
+
+/* Карточки пошаговой инструкции */
+.set-guide-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.set-guide-card {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 18px;
+  padding: 21px 23px;
+  border: 1px solid rgba(130, 165, 210, .18);
+  border-radius: 20px;
+  background: linear-gradient(110deg, #17263b, #111c2e);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.set-guide-card:hover {
+  border-color: rgba(100, 160, 255, .45);
+  transform: translateY(-2px);
+}
+
+.set-guide-index {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: #b9d7ff;
+  background: rgba(70, 135, 235, .16);
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.set-guide-card h3 {
+  margin: 0 0 6px;
+  color: #f0f5ff;
+  font-size: 17px;
+}
+
+.set-guide-card p {
+  margin: 0;
+  color: #aebed2;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.set-guide-check {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  color: #9bd9bd;
+  background: rgba(65, 180, 125, .13);
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .set-guide-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 13px;
+    padding: 17px;
+  }
+
+  .set-guide-index {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .set-guide-check {
+    display: none;
+  }
+
+  .set-guide-card h3 {
+    font-size: 16px;
+  }
+}
