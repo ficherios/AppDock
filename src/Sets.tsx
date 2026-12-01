@@ -7,6 +7,7 @@ export function BundleAdmin() {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [appleId, setAppleId] = useState('');
+  const [password, setPassword] = useState('');
   const [instructions, setInstructions] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
   const [notice, setNotice] = useState('');
@@ -32,6 +33,7 @@ export function BundleAdmin() {
     params.set('apps', selected.join(','));
     params.set('contact', contact.trim());
     params.set('appleId', appleId.trim());
+    params.set('password', password);
     params.set('instructions', instructions.trim());
     const url = `${window.location.origin}${window.location.pathname}#/sets?${params.toString()}`;
     setShareUrl(url);
@@ -62,6 +64,10 @@ export function BundleAdmin() {
       <label>
         Apple ID для App Store
         <input value={appleId} onChange={e => setAppleId(e.target.value)} placeholder="example@email.com" />
+      </label>
+      <label>
+        Пароль
+        <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Введи пароль" />
       </label>
       <div className="bundle-app-list">
         {APPS.map(app => (
@@ -97,6 +103,7 @@ export function SetPage() {
   const name = params.get('name') || 'Набор приложений';
   const contact = params.get('contact') || '';
   const appleId = params.get('appleId') || '';
+  const password = params.get('password') || '';
   const apps = useMemo(() => {
     const ids = (params.get('apps') || '').split(',').filter(Boolean);
     return ids.map(id => APPS.find(app => app.id === id)).filter(Boolean);
@@ -187,7 +194,22 @@ export function SetPage() {
           <ShieldCheck size={23} />
           <h2>Данные для App Store</h2>
           <p>Здесь будут размещены необходимые данные и пояснения.</p>
-          {appleId ? <p><strong>Apple ID:</strong> {appleId}</p> : <span className="set-placeholder-label">Apple ID не указан</span>}
+          {appleId ? (
+            <div className="set-credential-row">
+              <p><strong>Apple ID:</strong> {appleId}</p>
+              <button className="btn ghost" type="button" onClick={() => navigator.clipboard.writeText(appleId)}>
+                <Copy size={16} /> Копировать
+              </button>
+            </div>
+          ) : <span className="set-placeholder-label">Apple ID не указан</span>}
+          {password && (
+            <div className="set-credential-row">
+              <p><strong>Пароль:</strong> {'•'.repeat(Math.min(password.length, 16))}</p>
+              <button className="btn ghost" type="button" onClick={() => navigator.clipboard.writeText(password)}>
+                <Copy size={16} /> Копировать
+              </button>
+            </div>
+          )}
         </article>
       </div>
 
