@@ -7,16 +7,25 @@ import { SetPage } from './Sets';
 
 export default function App() {
   const f = useFavs();
-  const isSetPage = useLocation().pathname === '/sets';
+  const location = useLocation();
+
+  const isSetMode =
+    location.pathname === '/sets' ||
+    new URLSearchParams(location.search).get('fromSet') === '1';
 
   return (
     <>
       <header className="top">
         <div className="wrap bar">
-          <NavLink to="/" className="logo"><Layers size={20} /> AppDock</NavLink>
+          {isSetMode ? (
+            <span className="logo"><Layers size={20} /> AppDock</span>
+          ) : (
+            <NavLink to="/" className="logo"><Layers size={20} /> AppDock</NavLink>
+          )}
+
           <nav>
-            {isSetPage ? (
-              <NavLink to="/guide">Инструкция</NavLink>
+            {isSetMode ? (
+              <NavLink to="/guide?fromSet=1">Инструкция</NavLink>
             ) : (
               <>
                 <NavLink to="/" end>Главная</NavLink>
@@ -42,7 +51,11 @@ export default function App() {
         </Routes>
       </main>
 
-      {!isSetPage && <footer className="wrap foot">AppDock не запрашивает данные Apple ID.</footer>}
+      {!isSetMode && (
+        <footer className="wrap foot">
+          AppDock не запрашивает данные Apple ID.
+        </footer>
+      )}
     </>
   );
 }
