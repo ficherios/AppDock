@@ -1,9 +1,27 @@
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
+
+import { useEffect, useState } from 'react';
+import { getUser } from '@netlify/identity';
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layers } from 'lucide-react';
+
 import { useFavs } from './components/ui';
 import { AppPage, Catalog, Guide, Home, NotFound } from './pages';
 import { Admin } from './Admin';
 import { SetPage } from './Sets';
+import { Login } from './Login';
+
+function ProtectedAdmin() {
+  const [authorized, setAuthorized] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    getUser().then(user => setAuthorized(!!user));
+  }, []);
+
+  if (authorized === null) return <p>Проверка доступа…</p>;
+  if (!authorized) return <Navigate to="/login" replace />;
+
+  return <Admin />;
+}
 
 export default function App() {
   const f = useFavs();
@@ -22,7 +40,6 @@ export default function App() {
           ) : (
             <NavLink to="/" className="logo"><Layers size={20} /> AppDock</NavLink>
           )}
-
           <nav>
             {isSetMode ? (
               <NavLink to="/guide?fromSet=1">Инструкция</NavLink>
@@ -45,7 +62,8 @@ export default function App() {
           <Route path="/catalog" element={<Catalog f={f} />} />
           <Route path="/app/:id" element={<AppPage f={f} />} />
           <Route path="/guide" element={<Guide />} />
-          <Route path="/admin" element={<Admin />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/admin" element={<ProtectedAdmin />} />
           <Route path="/sets" element={<SetPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
