@@ -9,6 +9,7 @@ import { AppPage, Catalog, Guide, Home, NotFound } from './pages';
 import { Admin } from './Admin';
 import { SetPage } from './Sets';
 import { Login } from './Login';
+import { ResetPassword } from './ResetPassword';
 
 function ProtectedAdmin() {
   const [authorized, setAuthorized] = useState<boolean | null>(null);
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="/app/:id" element={<AppPage f={f} />} />
           <Route path="/guide" element={<Guide />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin" element={<ProtectedAdmin />} />
           <Route path="/sets" element={<SetPage />} />
           <Route path="*" element={<NotFound />} />
